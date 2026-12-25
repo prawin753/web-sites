@@ -9,12 +9,17 @@
 <meta property="og:title" content="Praveen Motapothula, Java full-stack developer">
 <meta property="og:description" content="Angular, REST APIs, Java, Spring Boot and SQL for enterprise banking applications. Charlotte, NC.">
 <meta property="og:type" content="profile">
+<script>
+// Runs before first paint so the page never flashes the wrong theme.
+{let t;try{t=localStorage.getItem('resume-theme')}catch{}
+document.documentElement.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;
---deep:#052c39;--deep2:#0a4558;--coral:#ff7d5c;--on:#eaf6f7;
+--deep:light-dark(#052c39,#030f14);--deep2:light-dark(#0a4558,#07212b);--glow:light-dark(#0f5f76,#0c3947);--coral:#ff7d5c;--on:#eaf6f7;
 --bg:light-dark(#ffffff,#091a21);--ink:light-dark(#0b2029,#e9f3f5);--soft:light-dark(#50656e,#9db4bc);
 --line:light-dark(#d3dfe2,#23404a);--chip:light-dark(#e6f1f3,#12313c);--accent:light-dark(#0a6178,#79cbd8);
 --disp:"Red Hat Display","Segoe UI",Arial,sans-serif}
@@ -40,12 +45,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bar{position:sticky;top:0;z-index:6;background:var(--deep);color:var(--on)}
 .bar .in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
 .bar .me{font-family:var(--disp);font-weight:700;text-decoration:none}
+.bar .me{margin-right:auto}
 .bar nav{display:flex;gap:clamp(2px,1vw,10px)}
 .bar nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 clamp(9px,1.2vw,16px);border-radius:22px;text-decoration:none;font-weight:500;transition:background .2s}
 .bar nav a:hover{background:rgba(255,255,255,.1)}
 .bar nav a.cur{background:var(--on);color:var(--deep)}
+.theme{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;display:grid;place-items:center;transition:background .2s}
+.theme:hover{background:rgba(255,255,255,.1)}
+.theme svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme=dark] .theme .moon,:root:not([data-theme=dark]) .theme .sun{display:none}
 
-.hero{background:radial-gradient(90% 90% at 78% 42%,#0f5f76 0,var(--deep2) 38%,var(--deep) 78%);color:var(--on);padding-block:clamp(24px,3.4vw,48px) clamp(36px,4.5vw,64px)}
+.hero{background:radial-gradient(90% 90% at 78% 42%,var(--glow) 0,var(--deep2) 38%,var(--deep) 78%);color:var(--on);padding-block:clamp(24px,3.4vw,48px) clamp(36px,4.5vw,64px)}
 .first{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
 .role{font:600 clamp(21px,2vw,27px)/1.3 var(--disp);color:#ffa58d;margin-top:18px}
 .lede{font-size:clamp(18px,1.5vw,20px);line-height:1.5;margin:14px 0 30px;max-width:33em}
@@ -144,20 +154,22 @@ button.chip:hover{border-color:var(--accent)}
 .up:hover .arrow{transform:translateY(-2px)}
 
 @media(max-width:900px){.first,.work .in{grid-template-columns:minmax(0,1fr)}.pick{position:static}.scene{max-width:620px}}
+@media(max-width:720px){.bar .me{display:none}.bar nav{flex:1;justify-content:space-between}}
 @media(max-width:600px){
 .track{grid-template-columns:minmax(0,1fr)}.track::before,.track::after{left:13px;right:auto;width:4px;height:auto;top:24px;bottom:24px}.track::after{width:4px;bottom:auto;height:calc(var(--at)*20%)}.track button{flex-direction:row;align-items:center;min-height:48px}.read{min-height:5em}
-.bar .me{display:none}.bar nav{width:100%;justify-content:space-between}
+.bar{padding-inline:10px}.bar .in{gap:0}.bar nav{gap:0}.bar nav a{font-size:15px;padding:0 clamp(3px,1.7vw,12px)}
 .scene{grid-template-columns:minmax(0,1fr)}.scene svg{width:88%;margin-inline:auto}
 .tabs{display:flex;flex-wrap:wrap;gap:4px 13px;margin-top:12px}.tabs button{font-size:16px;position:static;width:auto;height:44px;margin:0;border-bottom:3px solid transparent}.tabs button::before{display:none}.tabs button[aria-selected=true]{border-color:var(--coral)}
 .years{grid-template-columns:repeat(2,minmax(0,1fr))}.edu,.cert{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:350px){.bar nav a{font-size:14px}}
 .dot{animation:ride 3.6s cubic-bezier(.5,0,.5,1) infinite alternate}
 @keyframes ride{to{transform:translateY(var(--d))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-@media print{:root{color-scheme:light}.bar,.scene,.info,.acts,.pick,.up,.end .btn{display:none!important}.first,.work .in{display:block}.hero,.big,.end{background:none;color:#000;padding-block:12pt}.role{color:#000}.big{display:none}body{font-size:11pt}.job{break-inside:avoid}}
+@media print{:root,:root[data-theme]{color-scheme:light}.bar,.scene,.info,.acts,.pick,.up,.end .btn{display:none!important}.first,.work .in{display:block}.hero,.big,.end{background:none;color:#000;padding-block:12pt}.role{color:#000}.big{display:none}body{font-size:11pt}.job{break-inside:avoid}}
 </style>
 </head>
 <body>
-<div class="bar pad"><div class="in"><a class="me" href="#top">Praveen Motapothula</a><nav aria-label="Main"><a href="#work">Work</a><a href="#approach">Approach</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav></div></div>
+<div class="bar pad"><div class="in"><a class="me" href="#top">Praveen Motapothula</a><nav aria-label="Main"><a href="#work">Work</a><a href="#approach">Approach</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav><button type="button" class="theme" id="theme" aria-label="Switch theme"><svg class="moon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="sun" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button></div></div>
 
 <header class="hero pad" id="top"><div class="in first">
 <div>
@@ -204,6 +216,18 @@ button.chip:hover{border-color:var(--accent)}
 <script>
 {
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// ---- theme ----
+// The head script sets the first theme. A click is remembered; until then the system setting is followed.
+const root=document.documentElement,sys=matchMedia('(prefers-color-scheme:dark)');
+let picked=false;try{picked=!!localStorage.getItem('resume-theme')}catch{}
+const setTheme=t=>{root.dataset.theme=t;const l=`Switch to ${t==='dark'?'light':'dark'} theme`;$('theme').setAttribute('aria-label',l);$('theme').title=l};
+$('theme').addEventListener('click',()=>{
+ const t=root.dataset.theme==='dark'?'light':'dark';picked=true;setTheme(t);
+ try{localStorage.setItem('resume-theme',t)}catch{}
+});
+sys.addEventListener('change',e=>{if(!picked)setTheme(e.matches?'dark':'light')});
+setTheme(root.dataset.theme);
 
 // ---- content ----
 const layers=[
